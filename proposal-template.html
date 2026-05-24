@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>保費融資建議書</title>
+  <link rel="stylesheet" href="lib/proposal.css" />
+</head>
+<body>
+  <div class="page">
+    <header id="proposal-header"></header>
+
+    <!-- 融資參數（打印時隱藏） -->
+    <section class="controls no-print">
+      <fieldset>
+        <legend>貸款比例</legend>
+        <label><input type="radio" name="ratio" value="0.85" checked /> 85%</label>
+        <label><input type="radio" name="ratio" value="0.875" /> 87.5%</label>
+      </fieldset>
+      <fieldset>
+        <legend>每年利息 (港幣)</legend>
+        <input type="number" id="annual-interest" value="0" step="100" min="0" />
+      </fieldset>
+    </section>
+
+    <h2>融資摘要</h2>
+    <section id="proposal-summary"></section>
+
+    <h2>圖表分析</h2>
+    <section class="charts">
+      <div class="chart-box"><h3>身故賠償遞增</h3><div class="canvas-wrap"><canvas id="chart-db"></canvas></div></div>
+      <div class="chart-box"><h3>退保價值遞增</h3><div class="canvas-wrap"><canvas id="chart-sv"></canvas></div></div>
+      <div class="chart-box full"><h3>回報率 (ROI %)</h3><div class="canvas-wrap"><canvas id="chart-roi"></canvas></div></div>
+    </section>
+
+    <div class="print-bar no-print"><button id="print-btn">列印 / 儲存 PDF</button></div>
+
+    <h2>逐年明細</h2>
+    <section id="proposal-table" class="table-wrap"></section>
+
+    <p class="disclaimer">
+      本建議書僅供參考，所有非保證金額（包括非保證紅利及退保價值）並非保證，實際金額可能高於或低於圖示數字。
+      保費融資涉及借貸風險，利率可能上升，借款人須承擔利息成本及潛在虧損。請參閱保險公司正式利益說明書及銀行貸款條款。
+    </p>
+  </div>
+
+  <!-- Chart.js（開啟此檔案時由 CDN 載入，需連線）-->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- 每位客戶的數據（複製此模板後，替換以下 PROPOSAL_DATA）-->
+  <script>
+    window.PROPOSAL_DATA = {
+      productName: "產品名稱",
+      header: {
+        insured: "Mother.",
+        gender: "女",
+        age: 63,
+        riskClass: "標準非吸煙者 A",
+        basicSumAssured: 630000,
+      },
+      firstDaySurrenderValue: 0, // 首日退保價值
+      // 每年一行；svA/dbA = 保證，svB/dbB = 非保證
+      rows: [
+        // { yearLabel: "1", cumulativePremium: 0, svA: 0, svB: 0, dbA: 0, dbB: 0 },
+      ],
+    };
+  </script>
+  <script src="lib/proposal.js"></script>
+</body>
+</html>
